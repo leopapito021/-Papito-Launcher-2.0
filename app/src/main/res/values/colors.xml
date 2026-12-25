@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FF060E0E</color>
+    <color name="lagoon">#FF54BEAA</color>
+    <color name="white">#FFF0F8F6</color>
+    <color name="muted">#FF96BEB6</color>
+    <color name="yellow">#FFF2C032</color>
+</resources>

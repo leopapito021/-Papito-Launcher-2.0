@@ -1,0 +1,56 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'br.papito.launcher'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'br.papito.launcher'
+        minSdk 26
+        targetSdk 34
+        versionCode 3
+        versionName '1.2'
+    }
+
+    // Assinatura fixa: assim cada APK novo instala por cima do anterior
+    signingConfigs {
+        papito {
+            storeFile file('papito.keystore')
+            storePassword 'papito123'
+            keyAlias 'papito'
+            keyPassword 'papito123'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.papito
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.papito
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    // Player de vídeo para a TV ao vivo (HLS/M3U8, TS, MP4)
+    implementation 'androidx.media3:media3-exoplayer:1.4.1'
+    implementation 'androidx.media3:media3-exoplayer-hls:1.4.1'
+    implementation 'androidx.media3:media3-ui:1.4.1'
+}
